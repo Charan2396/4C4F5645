@@ -2,401 +2,501 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<title>28 Months, Come Here</title>
+<title>29 Months, The Same Moon</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#f4b673"/>
-<meta name="description" content="Month 28. A little late, and made to feel like a hug."/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<meta name="theme-color" content="#0b1030"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="description" content="Month 29. One month, one moon, and every day of it for you."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#fbf1e3;
-    --bg2:#f6e2c8;
-    --card:#fffaf1;
-    --terra:#c4573a;
-    --rust:#9c3d24;
-    --amber:#e39a3b;
-    --gold:#8a5a12;       /* text-safe gold */
-    --moss:#5f6336;
-    --brown:#4a2c20;
-    --brown-soft:#6e4a3a;
-    --radius:22px;
-    --shadow:0 14px 34px rgba(110,60,30,0.14);
-    --serif:'Fraunces',Georgia,serif;
-    --sans:'Nunito',system-ui,sans-serif;
+    --night:#0b1030; --night2:#161c52; --deep:#1b1540;
+    --text:#f6f1e7; --soft:#cfcbe6;
+    --moon:#f6efd8; --glow:#ffd98a; --rose:#f3a6b8;
+    --line:rgba(255,255,255,.16); --glass:rgba(255,255,255,.07);
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;}
-  h1,h2,h3,figcaption{ text-wrap:balance; }
-  p{ text-wrap:pretty; }
+  html{ color-scheme:dark; scroll-behavior:smooth; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
   body{
-    font-family:var(--sans); font-size:1.05rem; line-height:1.75;
-    color:var(--brown); background:var(--bg2); overflow-x:hidden;
+    font-family:var(--sans); font-size:1.05rem; line-height:1.75; color:var(--text); overflow-x:hidden;
+    background:
+      radial-gradient(900px 600px at 50% -8%, #2c3282 0%, transparent 62%),
+      radial-gradient(700px 500px at 100% 60%, rgba(243,166,184,.12), transparent 60%),
+      linear-gradient(180deg,#0b1030 0%,#10163f 45%,#1a1446 100%);
+    background-color:var(--night);
   }
-  :focus-visible{ outline:3px solid var(--rust); outline-offset:3px; border-radius:8px; }
-  .skip{ position:absolute; left:12px; top:-60px; z-index:20; background:var(--card); padding:10px 16px; border-radius:10px; font-weight:700; color:var(--brown); }
+  /* static stars, plus one slow twinkle layer */
+  body::before,body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-size:520px 520px;
+  }
+  body::before{
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent), radial-gradient(1px 1px at 33% 8%,#fff,transparent),
+      radial-gradient(1.6px 1.6px at 58% 22%,#fff,transparent), radial-gradient(1px 1px at 81% 12%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 22% 48%,#fff,transparent), radial-gradient(1px 1px at 47% 62%,#fff,transparent),
+      radial-gradient(1.5px 1.5px at 72% 52%,#fff,transparent), radial-gradient(1px 1px at 90% 70%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 8% 82%,#fff,transparent), radial-gradient(1px 1px at 38% 90%,#fff,transparent),
+      radial-gradient(1.4px 1.4px at 66% 86%,#fff,transparent);
+    opacity:.7;
+  }
+  body::after{
+    background-image:
+      radial-gradient(1.8px 1.8px at 18% 30%,var(--glow),transparent), radial-gradient(1.6px 1.6px at 52% 40%,#fff,transparent),
+      radial-gradient(1.8px 1.8px at 78% 28%,var(--rose),transparent), radial-gradient(1.6px 1.6px at 30% 74%,#fff,transparent),
+      radial-gradient(1.8px 1.8px at 86% 90%,var(--glow),transparent);
+    animation:twinkle 7s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.25;} to{opacity:1;} }
+  [hidden]{ display:none !important; }
+  main{ position:relative; z-index:1; }
+  :focus-visible{ outline:3px solid var(--glow); outline-offset:3px; border-radius:8px; }
+  .skip{ position:absolute; left:12px; top:-60px; z-index:50; background:var(--glow); color:var(--deep); padding:10px 16px; border-radius:10px; font-weight:700; }
   .skip:focus{ top:12px; }
-  h1,h2,h3{ font-family:var(--serif); font-weight:600; line-height:1.15; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; line-height:1.1; text-wrap:balance; }
+  p{ text-wrap:pretty; }
   em{ font-style:italic; }
 
   /* ===== HERO ===== */
   .hero{
-    position:relative; min-height:100vh; min-height:100dvh; overflow:hidden;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:72px 22px 200px;
-    background:linear-gradient(180deg,#fdf3e4 0%,#fbdcb0 55%,#f4b673 100%);
+    min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:64px 22px 56px;
   }
-  .sun{
-    position:absolute; left:50%; top:46%; width:min(120vw,820px); aspect-ratio:1;
-    transform:translate(-50%,-50%) scale(1);
-    background:radial-gradient(circle,#ffe2a6 0%,#f9bd6c 38%,rgba(244,160,90,0) 68%);
-    opacity:.85; transition:transform 1.4s ease, opacity 1.4s ease;
+  .eyebrow{ font-size:.78rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--glow); margin-bottom:26px; }
+  .moon-hero{ position:relative; width:min(62vw,250px); aspect-ratio:1; margin-bottom:30px; }
+  .moon-hero::before{
+    content:""; position:absolute; inset:-34%; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,217,138,.38),rgba(255,217,138,.08) 45%,transparent 68%);
+    animation:halo 6s ease-in-out infinite alternate;
   }
-  .hero.hugging .sun{ transform:translate(-50%,-50%) scale(1.25); opacity:1; }
-  .hero > *:not(.sun):not(.hills):not(.leaves){ position:relative; z-index:2; }
-  .leaves{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
-  .eyebrow{ font-size:.8rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--rust); margin-bottom:18px; }
-  .hero h1{ font-size:clamp(3.2rem,13vw,7rem); color:var(--brown); letter-spacing:-.01em; }
-  .hero h1 em{ color:var(--rust); }
-  .hero .sub{ max-width:520px; margin-top:20px; font-size:clamp(1.05rem,2.6vw,1.2rem); color:var(--brown); }
-  .hug{
-    margin-top:30px; min-height:52px; padding:14px 30px; border:0; border-radius:999px;
-    background:var(--rust); color:#fff8ee; font:700 1rem var(--sans); cursor:pointer;
-    box-shadow:0 10px 24px rgba(156,61,36,.35);
-    transition-property:transform,box-shadow; transition-duration:.18s; transition-timing-function:ease-out;
+  @keyframes halo{ from{transform:scale(.94);opacity:.75;} to{transform:scale(1.07);opacity:1;} }
+  .moon-hero svg{ position:relative; width:100%; height:100%; filter:drop-shadow(0 0 22px rgba(255,217,138,.45)); }
+  .hero h1{ font-size:clamp(3.1rem,13vw,6rem); }
+  .hero h1 em{ color:var(--glow); }
+  .hero .sub{ max-width:460px; margin-top:18px; color:var(--soft); font-size:clamp(1.02rem,2.6vw,1.18rem); }
+  .pill{
+    margin-top:26px; display:inline-block; padding:12px 22px; border-radius:999px;
+    background:var(--glass); border:1px solid var(--line); color:var(--moon); font-weight:600; letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   }
-  .hug:active, .send:active, .fab:active{ transform:scale(.96); }
-  .hug-msg{ min-height:2em; margin-top:14px; font-family:var(--serif); font-style:italic; font-size:1.2rem; color:var(--brown); }
-  .hills{ position:absolute; left:0; right:0; bottom:-1px; width:100%; height:200px; display:block; z-index:1; }
+  .cue{ margin-top:34px; font-size:.74rem; letter-spacing:.26em; text-transform:uppercase; color:var(--soft); }
+  .cue span{ display:block; width:1px; height:34px; margin:10px auto 0; background:linear-gradient(var(--glow),transparent); }
 
   /* ===== SHARED ===== */
-  .band{ padding:64px 20px; }
+  .band{ padding:56px 20px; }
   .wrap{ max-width:640px; margin:0 auto; }
-  .wide{ max-width:900px; margin:0 auto; }
   .center{ text-align:center; }
-  .kicker{ font-size:.78rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
-  h2{ font-size:clamp(1.9rem,6vw,2.7rem); color:var(--rust); margin-bottom:16px; }
-  .lead{ font-size:1.12rem; }
-  .lead strong, p strong{ color:var(--rust); font-weight:700; }
-  .card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:30px 26px; }
-  .reveal{ opacity:0; transition:opacity 1s ease; }
-  .reveal.on{ opacity:1; }
-
-  /* ===== MOMENTS ===== */
-  .moments{ display:grid; gap:26px; margin-top:34px; }
-  .moment{ background:var(--card); border-radius:30px; box-shadow:var(--shadow); overflow:hidden; } /* 30 = inner 12 + padding 18 */
-  .moment .txt{ padding:22px 24px 28px; }
-  .moment .tag{ font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
-  .moment h3{ font-size:1.8rem; color:var(--rust); margin:4px 0 8px; }
-  .arch{ position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bg2); border-radius:999px 999px 16px 16px; }
-  .arch img{ width:100%; height:100%; object-fit:cover; display:block; outline:1px solid rgba(0,0,0,.1); outline-offset:-1px; }
-  .moment .arch{ margin:18px 18px 0; border-radius:999px 999px 12px 12px; }
-  .ph{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; padding:10px; font-size:.8rem; color:var(--brown-soft); }
-  @media (min-width:720px){ .moments{ grid-template-columns:1fr 1fr; } }
-
-  /* ===== THIRTY ===== */
-  .thirty{
-    text-align:center; color:var(--brown);
-    background:linear-gradient(160deg,#f7c98e,#eea05f);
-    border-radius:32px; padding:44px 24px; box-shadow:var(--shadow);
+  .kicker{ font-size:.76rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--glow); margin-bottom:12px; }
+  h2{ font-size:clamp(2rem,7vw,2.9rem); margin-bottom:14px; }
+  .glass{
+    background:var(--glass); border:1px solid var(--line); border-radius:26px; padding:28px 22px;
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 20px 50px rgba(0,0,0,.28);
   }
-  .thirty .num{ font-variant-numeric:tabular-nums; font-family:var(--serif); font-weight:600; font-size:clamp(5rem,26vw,9rem); line-height:1; color:var(--rust); }
-  .thirty .unit{ font-family:var(--serif); font-style:italic; font-size:1.5rem; margin-bottom:18px; }
-  .thirty p{ max-width:480px; margin:0 auto; }
-
-  /* ===== STEPS ===== */
-  .steps{ list-style:none; display:grid; gap:14px; margin-top:28px; }
-  .step{ display:flex; gap:16px; align-items:flex-start; background:var(--card); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow); }
-  .step .n{
-    flex-shrink:0; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-family:var(--serif); font-weight:600; background:var(--bg2); color:var(--rust);
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .glass,.pill{ background:#1a2060; } }
+  .glass p + p{ margin-top:14px; }
+  .glass strong{ color:var(--glow); font-weight:600; }
+  .btn{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; margin-top:20px;
+    border:0; border-radius:999px; background:var(--glow); color:var(--deep); font:700 1.02rem var(--sans); cursor:pointer;
+    transition-property:transform,background-color; transition-duration:.18s; transition-timing-function:ease-out;
   }
-  .step.now .n{ background:var(--rust); color:#fff8ee; }
-  .step h3{ font-size:1.35rem; color:var(--rust); }
-  .step .when{ font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+  .btn:hover{ background:#ffe6ae; }
+  .btn:active{ transform:scale(.96); }
+  .btn.ghost{ background:transparent; color:var(--glow); border:1.5px solid var(--glow); }
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.on{ opacity:1; transform:none; }
+
+  /* ===== CALENDAR ===== */
+  .cal-head,.cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; max-width:420px; margin:0 auto; }
+  .cal-head{ margin-top:22px; margin-bottom:8px; text-align:center; font-size:.75rem; font-weight:700; letter-spacing:.1em; color:var(--soft); }
+  .cell{
+    aspect-ratio:1; min-height:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; color:var(--text);
+    font:600 .75rem/1 var(--sans); cursor:pointer;
+    transition-property:transform,border-color,background-color; transition-duration:.18s; transition-timing-function:ease-out;
+  }
+  .cell svg{ width:58%; height:auto; }
+  .cell:active{ transform:scale(.94); }
+  .cell.open{ background:rgba(255,255,255,.09); }
+  .cell.locked{ opacity:.42; }
+  .cell.today{ border-color:var(--glow); box-shadow:0 0 0 3px rgba(255,217,138,.3); }
+  .legend{ margin-top:16px; text-align:center; color:var(--soft); font-size:.9rem; }
+
+  /* ===== DIALOG ===== */
+  dialog{
+    margin:auto auto 0; width:min(100%,520px); max-width:100%; border:1px solid var(--line); border-bottom:0;
+    border-radius:28px 28px 0 0; padding:30px 24px calc(30px + env(safe-area-inset-bottom));
+    background:#171d58; color:var(--text);
+  }
+  dialog::backdrop{ background:rgba(5,8,28,.7); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  dialog .dm{ width:84px; margin:0 auto 14px; }
+  dialog .dm svg{ width:100%; height:auto; filter:drop-shadow(0 0 14px rgba(255,217,138,.4)); }
+  dialog h3{ text-align:center; font-size:1.8rem; }
+  dialog .phase{ text-align:center; color:var(--soft); font-size:.9rem; margin:4px 0 16px; }
+  dialog .body{ text-align:center; font-family:var(--serif); font-size:1.45rem; line-height:1.4; }
+
+  /* ===== TIMER ===== */
+  .ring{
+    --s:0; width:min(70vw,260px); aspect-ratio:1; margin:22px auto 20px; border-radius:50%; position:relative; display:grid; place-items:center;
+    background:conic-gradient(var(--glow) calc(var(--s) * 1%), rgba(255,255,255,.14) 0); box-shadow:0 0 40px rgba(255,217,138,.2);
+  }
+  .ring::before{ content:""; position:absolute; inset:9px; border-radius:50%; background:#141a4d; }
+  .ring div{ position:relative; text-align:center; line-height:1; }
+  .ring b{ display:block; font:600 clamp(3.6rem,17vw,5.2rem)/1 var(--serif); font-variant-numeric:tabular-nums; color:var(--moon); }
+  .ring small{ font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; color:var(--soft); }
+  .hms{ display:flex; justify-content:center; gap:26px; font-variant-numeric:tabular-nums; }
+  .hms div{ text-align:center; }
+  .hms b{ display:block; font:600 2rem/1 var(--serif); }
+  .hms small{ font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); }
+
+  /* ===== FORMS ===== */
+  fieldset{ border:0; }
+  legend{ font-family:var(--serif); font-weight:600; font-size:1.35rem; margin-bottom:10px; }
+  .check{ display:flex; align-items:center; gap:12px; min-height:48px; padding:6px 0; cursor:pointer; }
+  .check input{ width:22px; height:22px; accent-color:var(--glow); flex-shrink:0; }
+  textarea,input[type=date]{
+    width:100%; margin-top:6px; padding:14px 16px; font:inherit; color:var(--text); background:rgba(255,255,255,.08);
+    border:1.5px solid var(--line); border-radius:16px; color-scheme:dark;
+  }
+  textarea{ min-height:90px; resize:vertical; }
+  textarea:focus,input[type=date]:focus{ border-color:var(--glow); outline:none; box-shadow:0 0 0 3px rgba(255,217,138,.25); }
+  label.lbl{ display:block; margin-top:18px; font-family:var(--serif); font-weight:600; font-size:1.2rem; }
+  .status{ min-height:1.6em; margin-top:14px; text-align:center; color:var(--rose); font-weight:600; }
 
   /* ===== GALLERY ===== */
-  .gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:30px; }
-  .gallery .arch{ border-radius:999px 999px 14px 14px; box-shadow:var(--shadow); }
-  .gallery figure:nth-child(even){ margin-top:22px; }
-  .gallery figcaption{ text-align:center; font-family:var(--serif); font-style:italic; font-size:1rem; color:var(--rust); padding-top:6px; }
-  @media (min-width:720px){ .gallery{ grid-template-columns:repeat(4,1fr); } }
+  .gallery{ columns:2 150px; column-gap:12px; max-width:760px; margin:26px auto 0; }
+  .gallery figure{ break-inside:avoid; margin:0 0 12px; border-radius:20px; overflow:hidden; border:1px solid var(--line); background:var(--glass); }
+  .gallery img{ display:block; width:100%; height:auto; }
 
-  /* ===== YOUR TURN ===== */
-  .turn{ background:var(--card); border-radius:32px; box-shadow:var(--shadow); padding:36px 24px 34px; }
-  .turn label{ display:block; font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--rust); margin:22px 0 8px; line-height:1.3; }
-  .turn textarea{
-    width:100%; min-height:96px; resize:vertical; padding:14px 16px;
-    font:inherit; color:var(--brown); background:#fff; border:2px solid #e3c9a6; border-radius:16px;
-  }
-  .turn textarea:focus{ border-color:var(--rust); outline:none; box-shadow:0 0 0 3px rgba(156,61,36,.2); }
-  .send{
-    margin-top:24px; min-height:52px; width:100%; border:0; border-radius:999px; cursor:pointer;
-    background:var(--rust); color:#fff8ee; font:700 1.05rem var(--sans);
-  }
-  .send{ display:flex; align-items:center; justify-content:center; gap:10px; transition-property:transform,background-color; transition-duration:.18s; transition-timing-function:ease-out; }
-  .send:hover{ background:#862f1a; }
-  .fab{
-    position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30;
-    min-height:48px; padding:12px 22px; border-radius:999px; text-decoration:none;
-    background:var(--rust); color:#fff8ee; font-weight:700; box-shadow:0 10px 24px rgba(74,44,32,.35);
-    opacity:0; transform:translateY(16px); pointer-events:none;
-    transition-property:opacity,transform; transition-duration:.25s; transition-timing-function:ease-out;
-  }
-  .fab.show{ opacity:1; transform:none; pointer-events:auto; }
-  footer{ padding-bottom:calc(70px + env(safe-area-inset-bottom)) !important; }
-  .status{ min-height:1.6em; margin-top:12px; text-align:center; font-weight:600; color:var(--moss); }
-
-  /* ===== LETTER ===== */
-  .letter{ background:var(--card); border-radius:32px; box-shadow:var(--shadow); padding:42px 26px; }
-  .letter .date{ font-size:.76rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--brown-soft); margin-bottom:18px; }
-  .letter .sal{ font-family:var(--serif); font-style:italic; font-size:2rem; color:var(--rust); margin-bottom:14px; }
-  .letter p{ margin-bottom:16px; }
-  .letter .sign{ font-family:var(--serif); font-style:italic; font-size:1.5rem; color:var(--brown); }
-  footer{ text-align:center; padding:20px 20px 60px; color:var(--brown-soft); }
-  footer .mono{ font-family:var(--serif); font-style:italic; font-size:2rem; color:var(--rust); }
-  footer p{ font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; }
+  .letter p{ margin-top:16px; }
+  .sign{ font-family:var(--serif); font-style:italic; font-size:1.7rem; margin-top:18px; color:var(--glow); }
+  footer{ text-align:center; padding:24px 20px calc(60px + env(safe-area-inset-bottom)); color:var(--soft); }
+  footer .mono{ font-family:var(--serif); font-style:italic; font-size:2rem; color:var(--glow); }
+  footer p{ font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; }
 
   @media (prefers-reduced-motion:reduce){
-    *{ transition:none !important; animation:none !important; }
+    *,*::before,*::after{ animation:none !important; transition:none !important; }
     html{ scroll-behavior:auto; }
-    .reveal{ opacity:1; }
+    .reveal{ opacity:1; transform:none; }
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#month">Skip to the page</a>
+<a class="skip" href="#cal">Skip to the moons</a>
 
 <main>
 
   <!-- HERO -->
-  <header class="hero" id="hero">
-    <div class="sun" aria-hidden="true"></div>
-    <svg class="leaves" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs><g id="leaf"><path d="M0,-40 C30,-26 36,12 0,46 C-36,12 -30,-26 0,-40Z"/><path d="M0,-30 L0,46" stroke="rgba(74,44,32,.3)" stroke-width="2" fill="none"/></g></defs>
-      <use href="#leaf" transform="translate(34,70) rotate(-35) scale(1.1)" fill="#c4573a"/>
-      <use href="#leaf" transform="translate(78,36) rotate(20) scale(.7)" fill="#e39a3b"/>
-      <use href="#leaf" transform="translate(372,120) rotate(40) scale(1.2)" fill="#9c3d24"/>
-      <use href="#leaf" transform="translate(340,70) rotate(-15) scale(.6)" fill="#e39a3b"/>
-      <use href="#leaf" transform="translate(24,700) rotate(60) scale(.8)" fill="#e39a3b"/>
-      <use href="#leaf" transform="translate(384,420) rotate(-50) scale(.9)" fill="#c4573a"/>
-      <use href="#leaf" transform="translate(52,520) rotate(-20) scale(1)" fill="#9c3d24"/>
-      <use href="#leaf" transform="translate(350,600) rotate(25) scale(.7)" fill="#e39a3b"/>
-    </svg>
-    <p class="eyebrow">Month Twenty-Eight &nbsp;·&nbsp; November 6, 2026</p>
-    <h1>Come here,<br><em>cutie.</em></h1>
-    <p class="sub">I am nine days late with this one, and I am sorry. I wanted it to feel like a hug, since a screen is the best I can do from here.</p>
-    <button class="hug" id="hugBtn" type="button" aria-pressed="false">Take the hug</button>
-    <p class="hug-msg" id="hugMsg" aria-live="polite"></p>
-    <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,110 C240,40 480,50 720,105 S1200,170 1440,90 L1440,200 L0,200Z" fill="#e39a3b"/>
-      <path d="M0,140 C260,80 520,110 760,145 S1210,185 1440,135 L1440,200 L0,200Z" fill="#c4573a"/>
-      <path d="M0,172 C300,140 600,175 900,165 S1300,150 1440,172 L1440,200 L0,200Z" fill="#f6e2c8"/>
-    </svg>
+  <header class="hero">
+    <p class="eyebrow">Month Twenty-Nine &nbsp;·&nbsp; December 6, 2026</p>
+    <div class="moon-hero" id="heroMoon" role="img" aria-label="Tonight's moon"></div>
+    <h1>One month,<br><em>one moon.</em></h1>
+    <p class="sub">I am on time this month, for once. You are welcome. And wherever you are, it is the same moon over both of us.</p>
+    <p class="pill" id="flyStatus" role="status"></p>
+    <p class="cue">keep going<span></span></p>
   </header>
 
-  <!-- THE MONTH -->
-  <section class="band" id="month">
+  <!-- NOVEMBER -->
+  <section class="band">
+    <div class="wrap reveal">
+      <div class="glass">
+        <p class="kicker">looking back</p>
+        <h2>A very easy November</h2>
+        <p>Friendsgiving with everyone was so much fun, and the whole month was just us getting comfortable with each other. Most of the time we were simply in the moment together, which is why I barely took any photos.</p>
+        <p>I would not trade a single ordinary day of it. <strong>You make the quiet ones my favorites.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAPPY FOR YOU + PROMISE -->
+  <section class="band">
+    <div class="wrap reveal">
+      <div class="glass">
+        <p class="kicker">going home</p>
+        <h2>I am so happy for you</h2>
+        <p>You fly home next Sunday to see your family for the first time in two years. That is a long time, and I am <strong>really, truly happy</strong> for you. Hug everyone extra hard.</p>
+        <p>I will miss you for the whole month, and I will not make that your problem.</p>
+        <p><strong>My promise:</strong> while you are away, I will work on myself and on finding a job, and I will try my very best. For us, and to get to you sooner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOON CALENDAR -->
+  <section class="band" id="cal">
     <div class="wrap center reveal">
-      <p class="kicker">this month</p>
-      <h2>Two years and four months</h2>
-      <p class="lead">And somehow this month was my favorite kind: full of ordinary days beside you, plus two nights I would happily live again.</p>
-    </div>
-    <div class="wide">
-      <div class="moments">
-        <article class="moment reveal">
-          <div class="arch">
-            <img src="pics/m28-1.jpg" alt="The two of us in our Disney Halloween costumes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
-            <div class="ph">pics/m28-1.jpg</div>
-          </div>
-          <div class="txt">
-            <p class="tag">halloween</p>
-            <h3>We pulled it off</h3>
-            <p>That costume was so good. If Disney cosplay is what you want every Halloween, <strong>I am all in</strong>, every single year.</p>
-          </div>
-        </article>
-        <article class="moment reveal">
-          <div class="arch">
-            <img src="pics/m28-2.jpg" alt="The two of us dressed up for Diwali" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/>
-            <div class="ph">pics/m28-2.jpg</div>
-          </div>
-          <div class="txt">
-            <p class="tag">diwali</p>
-            <h3>Lights and dinner</h3>
-            <p>A lovely dinner with our friends, both of us in traditional clothes. And you looked <strong>so beautiful</strong> I kept running out of words.</p>
-          </div>
-        </article>
-      </div>
+      <p class="kicker">35 days apart</p>
+      <h2>One moon for every day</h2>
+      <p>Each moon shows the real phase for that date, and each one opens a little note on its day. No peeking ahead, I will know.</p>
+      <div class="cal-head" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+      <div class="cal" id="calGrid"></div>
+      <p class="legend">Tap a moon to open that day.</p>
     </div>
   </section>
 
-  <!-- WORDS -->
+  <!-- WEDDING TIMER -->
   <section class="band">
-    <div class="wrap">
-      <div class="card reveal">
-        <p class="kicker">something small</p>
-        <h2>Words are not my best thing</h2>
-        <p>I know I do not say it as often as you deserve. Sometimes I just do something and hope it lands. I would much rather you <strong>tell me what helps you feel it</strong>, and I will say it as many times as it takes.</p>
-        <p style="margin-top:14px;">There is a spot near the bottom just for you to answer. Take your time with it.</p>
+    <div class="wrap center reveal">
+      <p class="kicker">the big day</p>
+      <h2>Until I marry you</h2>
+      <div class="ring" id="ring" role="timer" aria-label="Time until March 14, 2027">
+        <div><b id="tD">0</b><small>days</small></div>
       </div>
+      <div class="hms">
+        <div><b id="tH">00</b><small>hours</small></div>
+        <div><b id="tM">00</b><small>min</small></div>
+        <div><b id="tS">00</b><small>sec</small></div>
+      </div>
+      <p style="margin-top:22px;">March 14, 2027. I am <strong style="color:var(--glow)">so excited</strong> I can barely sit still.</p>
     </div>
   </section>
 
-  <!-- THIRTY -->
+  <!-- GIVE ME A JOB -->
   <section class="band">
     <div class="wrap reveal">
-      <div class="thirty">
-        <p class="kicker" style="color:var(--brown);">before india</p>
-        <p class="num" role="text" aria-label="Thirty">30</p>
-        <p class="unit">days, give or take</p>
-        <p>You are going home to your parents after two years, and I am <strong style="color:var(--brown);">so happy for you</strong>. I will miss you plenty. I just want to spend these days well, with you.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEXT -->
-  <section class="band">
-    <div class="wrap">
-      <div class="center reveal">
-        <p class="kicker">what comes next</p>
-        <h2>The wedding is getting close</h2>
-        <p class="lead">I am excited, and I am ready to get properly started.</p>
-      </div>
-      <ol class="steps reveal">
-        <li class="step now"><span class="n" aria-hidden="true">1</span><div><h3>Save the date</h3><p>I am starting on this shortly.</p><span class="when">up next</span></div></li>
-        <li class="step"><span class="n" aria-hidden="true">2</span><div><h3>The invitations</h3><p>Right after the save the date.</p><span class="when">then</span></div></li>
-        <li class="step"><span class="n" aria-hidden="true">3</span><div><h3>You and me</h3><p>The best part, and it is coming.</p><span class="when">soon</span></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <section class="band">
-    <div class="wide">
-      <div class="center reveal">
-        <p class="kicker">more of you</p>
-        <h2>The rest of the month</h2>
-      </div>
-      <div class="gallery reveal">
-        <figure><div class="arch"><img src="pics/m28-3.jpg" alt="Photo 3 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-3.jpg</div></div></figure>
-        <figure><div class="arch"><img src="pics/m28-4.jpg" alt="Photo 4 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-4.jpg</div></div><figcaption>my favorite person</figcaption></figure>
-        <figure><div class="arch"><img src="pics/m28-5.jpg" alt="Photo 5 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-5.jpg</div></div></figure>
-        <figure><div class="arch"><img src="pics/m28-6.jpg" alt="Photo 6 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-6.jpg</div></div></figure>
-        <figure><div class="arch"><img src="pics/m28-7.jpg" alt="Photo 7 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-7.jpg</div></div><figcaption>just us</figcaption></figure>
-        <figure><div class="arch"><img src="pics/m28-8.jpg" alt="Photo 8 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-8.jpg</div></div></figure>
-        <figure><div class="arch"><img src="pics/m28-9.jpg" alt="Photo 9 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-9.jpg</div></div></figure>
-        <figure><div class="arch"><img src="pics/m28-10.jpg" alt="Photo 10 of us" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><div class="ph">pics/m28-10.jpg</div></div><figcaption>almost wedding season</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- YOUR TURN -->
-  <section class="band">
-    <div class="wrap reveal">
-      <form class="turn" id="turn">
-        <p class="kicker center">your turn</p>
-        <h2 class="center">I would love to hear you</h2>
-        <p class="center">Answer as much or as little as you like. When you are done, tap the button and it opens WhatsApp with everything ready to send to me.</p>
-
-        <label for="a1">What makes you feel most loved, even in small ways?</label>
-        <textarea id="a1" name="a1"></textarea>
-
-        <label for="a2">How should we spend our last days before you go?</label>
-        <textarea id="a2" name="a2"></textarea>
-
-        <label for="a3">Anything on your mind about us, or the wedding, or today?</label>
-        <textarea id="a3" name="a3"></textarea>
-
-        <button class="send" type="submit">Send to me on WhatsApp</button>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
+      <form class="glass" id="jobs">
+        <p class="kicker center">wedding prep</p>
+        <h2 class="center">Give me a job</h2>
+        <p class="center">I want to be part of everything I can. Tick what you want me on, and I will get started. I am working on the save the date first, then the invitations.</p>
+        <fieldset style="margin-top:18px;">
+          <legend>I trust you with</legend>
+          <label class="check"><input type="checkbox" name="job" value="The save the date"/> The save the date</label>
+          <label class="check"><input type="checkbox" name="job" value="The invitations"/> The invitations</label>
+          <label class="check"><input type="checkbox" name="job" value="The guest list"/> The guest list</label>
+          <label class="check"><input type="checkbox" name="job" value="Venue and vendor research"/> Venue and vendor research</label>
+          <label class="check"><input type="checkbox" name="job" value="Music and the playlist"/> Music and the playlist</label>
+          <label class="check"><input type="checkbox" name="job" value="The budget sheet"/> The budget sheet</label>
+        </fieldset>
+        <label class="lbl" for="jobMore">Anything else you want me to take on?</label>
+        <textarea id="jobMore"></textarea>
+        <button class="btn" type="submit">Send my answer on WhatsApp</button>
+        <p class="status" id="jobStatus" role="status"></p>
       </form>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="band">
+    <div class="wrap reveal">
+      <form class="glass" id="quiz">
+        <p class="kicker center">a quick question</p>
+        <h2 class="center">Just for fun</h2>
+        <p class="center" id="quizLine"></p>
+        <label class="lbl" for="qd">What date did we get engaged?</label>
+        <input type="date" id="qd" min="2024-01-01" max="2026-12-31"/>
+        <button class="btn" type="submit">Check my answer</button>
+        <button class="btn ghost" type="button" id="qShow" hidden>Okay, remind me</button>
+        <p class="status" id="qMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- RANDOM MEMORIES -->
+  <section class="band" id="memories">
+    <div class="wrap center reveal">
+      <p class="kicker">random memories</p>
+      <h2>A few of my favorites</h2>
+    </div>
+    <div class="gallery reveal" id="gallery">
+      <figure><img src="pics/m29-1.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-2.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-3.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-4.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-5.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-6.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-7.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-8.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-9.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
+      <figure><img src="pics/m29-10.jpg" alt="A memory of us" onerror="this.closest('figure').remove()"/></figure>
     </div>
   </section>
 
   <!-- LETTER -->
   <section class="band">
     <div class="wrap reveal">
-      <div class="letter">
-        <p class="date">November 6, 2026 &nbsp;·&nbsp; 28 months &nbsp;·&nbsp; written a little late</p>
-        <p class="sal">hi cutie,</p>
-        <p>First, <strong>I am sorry this is nine days late</strong>. The month was so full of you that I forgot to stop and write about it. You deserve your page on time, and I will do better.</p>
-        <p>I spent most of the last thirty days with you, and it has made it very clear how much I lean on you being around. It feels strange and hard when you are not there. I never want you to wonder where you stand with me.</p>
-        <p>You are going home soon, and I am glad. Two years is a long time to miss your parents. I will be sad, and I will also be counting. In the meantime I am working on myself so I can get to you as quickly as I can.</p>
-        <p>The wedding is close. The save the date comes first, then the invitations, and I cannot wait. Thirty days, cutie. Let us make them good ones.</p>
+      <div class="glass letter">
+        <p class="kicker">December 6, 2026 &nbsp;·&nbsp; 29 months</p>
+        <h2>hi cutie,</h2>
+        <p>Two years and five months, and I still get a little giddy when I see your name on my phone. This month was Friendsgiving, a lot of ordinary days, and getting used to how easy we are together.</p>
+        <p>In a week you go home to your parents, and I am so glad. I will miss you, and I will use the time to become someone who gets to you faster.</p>
+        <p>The wedding is getting close, and I want to be in every part of it that you will let me near. I love you on the loud days and on the quiet ones, and I will keep trying to say it more.</p>
         <p class="sign">always, your chonks &nbsp;♡</p>
       </div>
     </div>
   </section>
 
-  <a class="fab" id="fab" href="#turn">Answer me</a>
-
   <footer>
     <div class="mono">S &nbsp;♡&nbsp; A</div>
-    <p>month twenty-eight &nbsp;·&nbsp; and counting</p>
+    <p>month twenty-nine &nbsp;·&nbsp; and counting</p>
   </footer>
-
 </main>
 
-<script>
-/* hug: the sun swells and a line appears */
-(function(){
-  const hero = document.getElementById('hero');
-  const btn = document.getElementById('hugBtn');
-  const msg = document.getElementById('hugMsg');
-  btn.addEventListener('click', () => {
-    const on = hero.classList.toggle('hugging');
-    btn.setAttribute('aria-pressed', on);
-    btn.textContent = on ? 'Let go, gently' : 'Take the hug';
-    msg.textContent = on ? 'There. I have got you.' : '';
-  });
-})();
+<dialog id="note" aria-labelledby="noteTitle">
+  <div class="dm" id="noteMoon"></div>
+  <h3 id="noteTitle"></h3>
+  <p class="phase" id="notePhase"></p>
+  <p class="body" id="noteBody"></p>
+  <button class="btn" type="button" id="noteClose">Close</button>
+</dialog>
 
-/* her answers: saved locally, sent through her own share sheet or copied */
+<script>
 (function(){
-  const form = document.getElementById('turn');
-  const status = document.getElementById('status');
-  const ids = ['a1','a2','a3'];
-  const key = 'month28-answers';
-  try{
-    const saved = JSON.parse(localStorage.getItem(key) || '{}');
-    ids.forEach(i => { if(saved[i]) document.getElementById(i).value = saved[i]; });
-  }catch(e){}
-  form.addEventListener('input', () => {
-    try{
-      const o = {}; ids.forEach(i => o[i] = document.getElementById(i).value);
-      localStorage.setItem(key, JSON.stringify(o));
-    }catch(e){}
-  });
-  form.addEventListener('submit', e => {
+  const DAY = 86400000;
+  const FLY = new Date(2026,11,13);          // she leaves Sun Dec 13
+  const N = 35;                              // Dec 13 to Jan 16, five full weeks
+  const WEDDING = new Date(2027,2,14);       // March 14, 2027
+  const ENGAGED = Date.UTC(2026,2,8);        // March 8, 2026
+  const NOTES = [
+    "Day one. Safe travels, cutie. I am so happy you are going home. Hug your parents extra hard for me.",
+    "You made it. Eat something homemade, sleep as long as you want, and do not worry about replying to me quickly.",
+    "Look up tonight if you can. Same moon as mine, just a different sky.",
+    "Wedding job for me: tell me one thing you want us to decide together. I am all ears.",
+    "The days are quieter without you. I am using the quiet to work on myself.",
+    "Say hi to everyone for me. I hope they ask you a hundred questions about the wedding.",
+    "One week down. I am proud of you for going, and I am working on being someone you can be proud of too.",
+    "Quick question: any ideas for our first dance song? I am still accepting auditions.",
+    "I miss your laugh. That is the whole note.",
+    "Today's focus is my skills and the job search. Not because I have to, but because I want to close the distance faster.",
+    "If you eat something amazing today, send me a picture. I will be jealous and happy at the same time.",
+    "The moon is full around now. Go look, and picture me looking too.",
+    "Happy holidays, cutie. The best present would be a hug, so I am saving mine for later.",
+    "Wedding job for me: tell me one thing about the day that has to be exactly right. I will make it my job.",
+    "Two weeks in. I hope you are being spoiled rotten.",
+    "I still think about Friendsgiving and how easy it was with you in the room. That is what I want every day.",
+    "My deal with myself: one small step toward our future every day. Today is no different.",
+    "Almost the end of the year. You were the best part of mine.",
+    "New Year's Eve. Whatever time it is where you are, I will be thinking of you at midnight.",
+    "Happy new year, cutie. This is the year I marry you, and I cannot stop smiling about that.",
+    "Resolution: say 'I love you' out loud more. Starting now. I love you.",
+    "Three weeks down. We are good at this, but I am more than ready for the no-more-apart part.",
+    "Wedding job for me: pick any three songs you want to dance to. Just three. I will handle the rest of the playlist.",
+    "I hope your parents are teasing you about me. Tell them I said hi, and that I will take good care of you.",
+    "Happy 30 months, cutie. Yes, we are doing the monthly thing across the world. I will make the page worth the wait.",
+    "Nine days left. I have a list of everything I want to do when I see you. It is long and mostly hugging.",
+    "Wedding job for me: tell me what you want the save the date to feel like. I will start from there.",
+    "Whatever you pack to bring home, leave room for a hug and a very long story.",
+    "Six days. Soak up every last bit of home.",
+    "Five days. I will be right here when you land.",
+    "Four days. Take photos of everything. I want to see it all through your eyes.",
+    "Three days. I have missed you in a thousand small ways.",
+    "Two days. Almost there, cutie.",
+    "One day to go. I am so glad you got this trip. Now come back to me.",
+    "Welcome back, cutie. The moons are done. The forever part is next."
+  ];
+  const $ = id => document.getElementById(id);
+  const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const fmt = (d, o) => d.toLocaleDateString('en-US', o);
+
+  /* moon phase 0..1 (0 new, .5 full), standard synodic month, computed at local noon */
+  function phase(d){
+    const jd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime()/DAY + 2440587.5;
+    return (((jd - 2451550.1)/29.530588853) % 1 + 1) % 1;
+  }
+  function phaseName(p){
+    return p<.03||p>.97 ? 'New moon' : p<.22 ? 'Waxing crescent' : p<.28 ? 'First quarter' : p<.47 ? 'Waxing gibbous'
+         : p<.53 ? 'Full moon' : p<.72 ? 'Waning gibbous' : p<.78 ? 'Last quarter' : 'Waning crescent';
+  }
+  function moonSVG(p){
+    const k = Math.cos(2*Math.PI*p), rx = (20*Math.abs(k)).toFixed(2);
+    const d = p < .5
+      ? `M22 2A20 20 0 0 1 22 42A${rx} 20 0 0 ${k>0?0:1} 22 2Z`
+      : `M22 2A20 20 0 0 0 22 42A${rx} 20 0 0 ${k>0?1:0} 22 2Z`;
+    return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1c2260" stroke="rgba(255,255,255,.22)"/><path d="${d}" fill="#f6efd8"/></svg>`;
+  }
+
+  /* hero moon */
+  const now0 = new Date();
+  $('heroMoon').innerHTML = moonSVG(phase(now0));
+  $('heroMoon').setAttribute('aria-label', "Tonight's moon: " + phaseName(phase(now0)).toLowerCase());
+
+  /* calendar + flying status, refreshed every minute */
+  const dlg = $('note');
+  function openDay(i, unlocked){
+    const d = new Date(2026,11,13+i), p = phase(d);
+    $('noteMoon').innerHTML = moonSVG(p);
+    $('noteTitle').textContent = 'Day ' + (i+1) + ' · ' + fmt(d,{weekday:'long',month:'short',day:'numeric'});
+    $('notePhase').textContent = phaseName(p);
+    $('noteBody').textContent = unlocked ? NOTES[i] : 'This moon opens on ' + fmt(d,{weekday:'long',month:'long',day:'numeric'}) + '.';
+    dlg.showModal();
+  }
+  function render(){
+    const today = startOfDay(new Date());
+    const grid = $('calGrid'); grid.textContent = '';
+    for(let i=0;i<N;i++){
+      const d = new Date(2026,11,13+i), unlocked = today >= d, isToday = +today === +d;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cell ' + (unlocked ? 'open' : 'locked') + (isToday ? ' today' : '');
+      b.setAttribute('aria-label', 'Day ' + (i+1) + ', ' + fmt(d,{month:'long',day:'numeric'}) + ', ' + phaseName(phase(d)).toLowerCase() + (unlocked ? '' : ', locked'));
+      b.innerHTML = moonSVG(phase(d)) + '<span aria-hidden="true">' + (i===0 || d.getDate()===1 ? fmt(d,{month:'short'}) + ' ' : '') + d.getDate() + '</span>';
+      b.addEventListener('click', () => openDay(i, unlocked));
+      grid.appendChild(b);
+    }
+    const before = Math.round((FLY - today)/DAY), day = Math.round((today - FLY)/DAY) + 1;
+    $('flyStatus').textContent =
+      before > 1 ? before + ' days until you fly' :
+      before === 1 ? 'Tomorrow you fly' :
+      day <= N ? 'Day ' + day + ' of ' + N + ' apart' : 'Welcome home, cutie';
+  }
+  render(); setInterval(render, 60000);
+  $('noteClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
+
+  /* wedding timer */
+  function tick(){
+    const ms = Math.max(0, WEDDING - new Date());
+    const s = Math.floor(ms/1000);
+    $('tD').textContent = Math.floor(s/86400);
+    $('tH').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+    $('tM').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+    $('tS').textContent = String(s%60).padStart(2,'0');
+    $('ring').style.setProperty('--s', (s%60)/60*100);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* give me a job: opens WhatsApp with her picks; she chooses his chat, so no number is public */
+  $('jobs').addEventListener('submit', e => {
     e.preventDefault();
-    const qs = ['What makes me feel most loved','How we should spend our last days','On my mind'];
-    const text = 'My answers for month 28:\n\n' + ids.map((id,n) => qs[n] + ':\n' + (document.getElementById(id).value.trim() || '(skipped)')).join('\n\n');
-    // shortcut: no number in the link, so she picks your chat herself; add one only if you accept it being public
-    try{ navigator.clipboard.writeText(text); }catch(err){} // backup copy in case WhatsApp does not open
-    status.textContent = 'Opening WhatsApp. Pick me from your chats.';
+    const picks = [...document.querySelectorAll('input[name=job]:checked')].map(c => '- ' + c.value);
+    const more = $('jobMore').value.trim();
+    const text = 'Wedding jobs for you:\n' + (picks.join('\n') || '- (none yet)') + (more ? '\n\nAlso: ' + more : '');
+    try{ navigator.clipboard.writeText(text); }catch(err){}   // backup copy in case WhatsApp does not open
+    $('jobStatus').textContent = 'Opening WhatsApp. Pick me from your chats.';
     window.location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
   });
-})();
 
-/* gentle fade in on scroll */
-(function(){
-  const els = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
-  }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
-  els.forEach(el => io.observe(el));
-})();
+  /* pop quiz */
+  (function(){
+    const today = startOfDay(new Date()), nine = new Date(2026,11,8), dd = Math.round((nine - today)/DAY);
+    $('quizLine').textContent = dd > 0 ? 'In ' + (dd === 1 ? 'one day' : dd + ' days') + ' it is nine months since a certain Sunday in March. No pressure. I will wait.'
+      : dd === 0 ? 'Today is nine months since a certain Sunday in March. No pressure. I will wait.'
+      : 'It was nine months on December 8, since a certain Sunday in March. No pressure. I will wait.';
+    let misses = 0;
+    const msg = $('qMsg'), show = $('qShow');
+    function reveal(){
+      msg.textContent = 'March 8, 2026. A Sunday. You looked stunning and I was shaking. I am only teasing, and I would ask you again in a heartbeat.';
+    }
+    $('quiz').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('qd').value;
+      if(!v){ msg.textContent = 'Pick a date first. I will wait.'; return; }
+      const [y,m,d] = v.split('-').map(Number), diff = Math.abs(Date.UTC(y,m-1,d) - ENGAGED)/DAY;
+      if(diff === 0){ msg.textContent = 'There she is. March 8, 2026. I knew you knew.'; show.hidden = true; return; }
+      misses++;
+      msg.textContent = (m === 3 && d === 8) ? 'Right day, wrong year. I will take it, barely.'
+        : diff <= 7 ? 'So close it hurts. Try again. I will wait.' : 'Hmm. I will wait.';
+      if(misses >= 2) show.hidden = false;
+    });
+    show.addEventListener('click', reveal);
+  })();
 
-/* floating "Answer me" button: only between the hero and the form */
-(function(){
-  const fab = document.getElementById('fab');
-  const seen = {hero:true, turn:false};
-  const update = () => fab.classList.toggle('show', !seen.hero && !seen.turn);
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
-    update();
-  });
-  io.observe(document.getElementById('hero'));
-  io.observe(document.getElementById('turn'));
+  /* collapse the memories section if no photos exist yet */
+  function checkMemories(){ if(!document.querySelector('#gallery figure')) $('memories').hidden = true; }
+  window.addEventListener('load', checkMemories);
+
+  /* gentle fade in */
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 </script>
 </body>
